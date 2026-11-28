@@ -1,0 +1,84 @@
+name: Bug report
+description: Something in Storyrr doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search the [existing issues](https://github.com/Storyrr/storyrr/issues?q=is%3Aissue) first.
+
+        For help installing or configuring Storyrr, use [Discussions](https://github.com/Storyrr/storyrr/discussions/categories/q-a) instead. Security issues are reported privately through the [Security tab](https://github.com/Storyrr/storyrr/security/advisories/new), never here.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead. Screenshots help.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to …
+        2. Click …
+        3. See …
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Storyrr version
+      description: Shown in Settings → About.
+      placeholder: 0.3.0
+    validations:
+      required: true
+  - type: dropdown
+    id: media-type
+    attributes:
+      label: What does it concern?
+      multiple: true
+      options:
+        - Audiobooks
+        - eBooks
+        - Manga / comics
+        - Not tied to a type of book
+    validations:
+      required: true
+  - type: checkboxes
+    id: services
+    attributes:
+      label: Services involved
+      description: Tick the ones connected to Storyrr that take part in the problem.
+      options:
+        - label: Chaptarr
+        - label: Audiobookshelf
+        - label: Kavita
+        - label: Komga
+        - label: Jellyfin
+  - type: input
+    id: service-versions
+    attributes:
+      label: Versions of those services
+      placeholder: Chaptarr 0.9.1000, Kavita 0.8.7
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and device
+      description: Only for a problem with the interface.
+      placeholder: Firefox 145 on Android
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The relevant lines from Settings → Jobs & logs. Remove hostnames, IP addresses, API keys, emails and library contents first.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this isn't a duplicate.
+          required: true
+        - label: I removed private data (hostnames, IP addresses, keys, emails) from what I pasted.
+          required: true

@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest something Storyrr could do.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please search the [existing issues](https://github.com/Storyrr/storyrr/issues?q=is%3Aissue) first. A rough idea you'd like to talk through fits better in [Discussions](https://github.com/Storyrr/storyrr/discussions/categories/ideas).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The situation you're in, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: What would you like Storyrr to do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Including how other tools (Seerr, your media server…) handle it.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and this isn't a duplicate.
+          required: true

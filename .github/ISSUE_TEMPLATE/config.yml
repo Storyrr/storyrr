@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://storyrr.github.io
+    about: Installation, configuration and guides. Your question might already be answered there.
+  - name: Questions and help
+    url: https://github.com/Storyrr/storyrr/discussions/categories/q-a
+    about: Ask for help installing or configuring Storyrr.
+  - name: Report a security issue
+    url: https://github.com/Storyrr/storyrr/security/advisories/new
+    about: Report vulnerabilities privately, never in a public issue.
