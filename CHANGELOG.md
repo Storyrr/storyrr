@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.3.1](https://github.com/Storyrr/storyrr/compare/v0.3.0...v0.3.1) (2026-12-16)
+
+
+### 🐛 Bug Fixes
+
+* **chaptarr:** never send, match or remove another book than the one requested ([12327cc](https://github.com/Storyrr/storyrr/commit/12327cc5398e6eda1c64fd7bba454e3fe98e05b8)), refs [#18](https://github.com/Storyrr/storyrr/issues/18)
+* **requests:** explain a request Chaptarr keeps putting off, and fail it after a day ([e41494f](https://github.com/Storyrr/storyrr/commit/e41494f0b0ef51ea1107b37377793140c0dab7d2)), refs [#17](https://github.com/Storyrr/storyrr/issues/17)
+* **requests:** send a book Hardcover merged into another under the entry it kept ([32fea94](https://github.com/Storyrr/storyrr/commit/32fea94a04d1a08872d818ab4dcf4c2af450c358)), refs [#17](https://github.com/Storyrr/storyrr/issues/17)
+
 ## [0.3.0](https://github.com/Storyrr/storyrr/compare/v0.2.0...v0.3.0) (2026-11-27)
 
 
