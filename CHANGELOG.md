@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.4.0](https://github.com/Storyrr/storyrr/compare/v0.3.1...v0.4.0) (2026-12-24)
+
+
+### 🚀 Features
+
+* **media:** show an author's books and audiobooks on one page ([461914a](https://github.com/Storyrr/storyrr/commit/461914a37c8ad94e0a9a5db91fdf73876fba545a))
+* **media:** show unannounced volumes and whether a series is ongoing ([7567c4c](https://github.com/Storyrr/storyrr/commit/7567c4c332bf6bcb309f8786f6e0ed129dbfd5d2))
+* **search:** open a command palette with Ctrl+K and focus search with / ([0cd5336](https://github.com/Storyrr/storyrr/commit/0cd53369e8cfc70c210d089b7fd05d86246d09cd))
+* **settings:** reorder Discover rows by drag and drop ([67d1968](https://github.com/Storyrr/storyrr/commit/67d1968631da07798a74261defa14b18c805dccb))
+* **ui:** polish browsing on phones, with a mouse and on slow networks ([1dada2a](https://github.com/Storyrr/storyrr/commit/1dada2a60e668d2da53bb0fa5d8cfb904259e793))
+* **ui:** switch the icons to Hugeicons ([6d469cf](https://github.com/Storyrr/storyrr/commit/6d469cfdecaced35c3e82283e2ca9e5d664cfa9a))
+
+
+### 🐛 Bug Fixes
+
+* **ui:** keep tabs on one line and scrollable with a mouse ([f435d4d](https://github.com/Storyrr/storyrr/commit/f435d4d597f91c25d9115b4348ffb66f7a9834c2))
+
 ## [0.3.1](https://github.com/Storyrr/storyrr/compare/v0.3.0...v0.3.1) (2026-12-16)
 
 
