@@ -1,6 +1,7 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { Link, createFileRoute, notFound } from "@tanstack/react-router";
 
+import { ExternalLink } from "#/components/external-link";
 import { FormError } from "#/components/form/form-error";
 import { AvailabilityBadge } from "#/components/media/availability-badge";
 import { Cover } from "#/components/media/cover";
@@ -19,9 +20,9 @@ import { Card, CardContent } from "#/components/ui/card";
 import { formatDate, formatDuration, formatList, formatNumber } from "#/lib/format";
 import { useImageUrl } from "#/lib/images";
 import { languageName } from "#/lib/languages";
-import { FORMAT_BADGE, isSearchableType } from "#/lib/media-types";
+import { FORMAT_BADGE, METADATA_PROVIDER, isSearchableType } from "#/lib/media-types";
 import { mediaQuery } from "#/lib/queries/media";
-import { serviceErrorMessage } from "#/lib/service-errors";
+import { serviceErrorMessage, serviceNames } from "#/lib/service-errors";
 import { can } from "#/lib/permissions";
 import { cn } from "#/lib/utils";
 import { m } from "#/paraglide/messages.js";
@@ -54,14 +55,14 @@ function MediaPage() {
         message={
           data.error.kind === "not_found"
             ? m.media_not_found()
-            : serviceErrorMessage(type === "ebook" ? "hardcover" : "audible", data.error)
+            : serviceErrorMessage(METADATA_PROVIDER[type], data.error)
         }
       />
     );
   }
   const { item, availability, request, accepted, acceptedLanguages, block } = data;
   const languages = (item.languages ?? []).filter((code): code is string => code !== null);
-  const facts: [string, string | undefined][] = [
+  const facts: [string, React.ReactNode][] = [
     [m.media_duration(), item.durationMinutes ? formatDuration(item.durationMinutes) : undefined],
     [m.media_pages(), item.pages ? formatNumber(item.pages) : undefined],
     [m.media_release_date(), item.releaseDate ? formatDate(item.releaseDate) : undefined],
@@ -70,9 +71,18 @@ function MediaPage() {
       languages.length > 0 ? formatList(languages.map(languageName)) : item.language,
     ],
     [m.media_publisher(), item.publisher],
+    [
+      m.media_source(),
+      // A rated title has this link on its rating instead.
+      !item.rating && item.providerUrl ? (
+        <ExternalLink href={item.providerUrl} className="text-muted-foreground">
+          {serviceNames[METADATA_PROVIDER[type]]()}
+        </ExternalLink>
+      ) : null,
+    ],
   ];
 
-  const shownFacts = facts.filter((fact): fact is [string, string] => Boolean(fact[1]));
+  const shownFacts = facts.filter(([, value]) => Boolean(value));
 
   const [refusedSeries] = item.series;
 
@@ -163,7 +173,9 @@ function MediaPage() {
                   {m.media_narrated_by({ narrators: formatList(item.narrators) })}
                 </p>
               ) : null}
-              {item.rating ? <Rating rating={item.rating} type={type} /> : null}
+              {item.rating ? (
+                <Rating rating={item.rating} type={type} href={item.providerUrl} />
+              ) : null}
               {item.series.some((series) => !series.id) ? (
                 <div className="flex flex-wrap justify-center gap-1 sm:justify-start">
                   {item.series.map((series) =>

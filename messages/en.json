@@ -116,6 +116,7 @@
   "media_release_date": "Released",
   "media_language": "Language",
   "media_publisher": "Publisher",
+  "media_source": "Source",
   "media_requested_by": "Requested by {name}",
   "media_not_found": "This item couldn't be found.",
   "media_type_audiobook": "Audiobook",

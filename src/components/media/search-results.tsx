@@ -6,7 +6,7 @@ import { MediaCard } from "#/components/media/media-card";
 import { MediaRow, MediaRowItem } from "#/components/media/media-row";
 import { SeriesCard } from "#/components/media/series-card";
 import { PosterGridSkeleton, PosterRowSkeleton } from "#/components/media/media-skeleton";
-import type { SearchableType } from "#/lib/media-types";
+import { METADATA_PROVIDER, type SearchableType } from "#/lib/media-types";
 import { mediaSearchQuery, seriesSearchQuery } from "#/lib/queries/media";
 import { groupBySeries } from "#/lib/series";
 import { serviceErrorMessage } from "#/lib/service-errors";
@@ -15,10 +15,6 @@ import { m } from "#/paraglide/messages.js";
 export const sectionTitles: Record<SearchableType, () => string> = {
   audiobook: m.search_tab_audiobooks,
   ebook: m.search_tab_books,
-};
-const providers: Record<SearchableType, "audible" | "hardcover"> = {
-  audiobook: "audible",
-  ebook: "hardcover",
 };
 
 /**
@@ -70,7 +66,9 @@ export function SearchResults({
       />
     );
   } else if (search.data && !search.data.ok) {
-    message = <FormError message={serviceErrorMessage(providers[type], search.data.error)} />;
+    message = (
+      <FormError message={serviceErrorMessage(METADATA_PROVIDER[type], search.data.error)} />
+    );
   } else if (search.data && entries.length === 0) {
     message = <p className="text-muted-foreground">{m.search_no_results({ query })}</p>;
   }

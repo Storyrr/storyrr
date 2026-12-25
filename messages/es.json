@@ -116,6 +116,7 @@
   "media_release_date": "Publicación",
   "media_language": "Idioma",
   "media_publisher": "Editorial",
+  "media_source": "Fuente",
   "media_requested_by": "Solicitado por {name}",
   "media_not_found": "No se encontró este elemento.",
   "media_type_audiobook": "Audiolibro",

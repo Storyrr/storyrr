@@ -1,7 +1,8 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { ExternalLinkIcon, FileTextIcon } from "#/components/icons";
+import { FileTextIcon } from "#/components/icons";
 
+import { ExternalLink } from "#/components/external-link";
 import { SettingsRow, SettingsSection } from "#/components/settings/settings-section";
 import { Markdown } from "#/components/markdown";
 import { Badge } from "#/components/ui/badge";
@@ -26,20 +27,6 @@ export const Route = createFileRoute("/_authed/settings/about")({
 function Code({ children }: { children: React.ReactNode }) {
   return (
     <code className="w-fit rounded-md bg-muted px-2 py-0.5 font-mono text-sm">{children}</code>
-  );
-}
-
-function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      className="flex w-fit items-center gap-1 text-sm text-primary hover:underline"
-    >
-      {children}
-      <ExternalLinkIcon className="size-3.5" aria-hidden />
-    </a>
   );
 }
 

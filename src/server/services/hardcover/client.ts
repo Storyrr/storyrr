@@ -744,7 +744,11 @@ export function createHardcoverClient({ token, fetch }: { token: string; fetch: 
       if (!result.ok) return result;
       const book = result.value.books_by_pk;
       if (!book?.title) return fail("not_found", `No Hardcover book ${id}`);
-      return ok({ ...toDetails(book), tags: bookTags(book.cached_tags) });
+      return ok({
+        ...toDetails(book),
+        tags: bookTags(book.cached_tags),
+        providerUrl: bookUrl(book),
+      });
     },
 
     /**
@@ -862,9 +866,15 @@ function listItem(book: HardcoverBook | null | undefined): MediaSummary[] {
   return [summary];
 }
 
+/** The book's page on Hardcover. */
+function bookUrl({ slug }: HardcoverBook): string | undefined {
+  return slug ? `https://hardcover.app/books/${encodeURIComponent(slug)}` : undefined;
+}
+
 function toDetails(book: HardcoverBook): MediaDetails {
   const series = book.featured_book_series;
   const edition = book.default_ebook_edition;
+  const url = bookUrl(book);
   return {
     type: "ebook",
     source: "hardcover",
@@ -888,8 +898,6 @@ function toDetails(book: HardcoverBook): MediaDetails {
     altTitles: book.edition_titles.flatMap(({ title }) => (title ? [title] : [])),
     description: book.description ? htmlToText(book.description) : undefined,
     // Hardcover's "add an edition" form for this book (by ISBN or another identifier).
-    addEditionUrl: book.slug
-      ? `https://hardcover.app/books/${encodeURIComponent(book.slug)}/editions/new/identifier`
-      : undefined,
+    addEditionUrl: url && `${url}/editions/new/identifier`,
   };
 }

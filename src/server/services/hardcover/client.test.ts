@@ -131,11 +131,12 @@ describe("Hardcover client", () => {
     ).toEqual({ ok: true, value: "2459845" });
   });
 
-  it("links to Hardcover's form to add an edition of the book", async () => {
+  it("links to the book's page on Hardcover and to its form to add an edition", async () => {
     const { fetch } = fakeFetch(() =>
       json({ data: { books_by_pk: { id: 1, slug: "dune", title: "Dune" } } }),
     );
     const result = await createHardcoverClient({ token: "abc", fetch }).getById("1");
+    expect(result.ok && result.value.providerUrl).toBe("https://hardcover.app/books/dune");
     expect(result.ok && result.value.addEditionUrl).toBe(
       "https://hardcover.app/books/dune/editions/new/identifier",
     );

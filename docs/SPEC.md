@@ -69,6 +69,7 @@ Laid out like Seerr's title page (decided 2026-11-27): a header over the blurred
 - Cover, title, authors, narrators, series (with position), description, language, duration/pages, publication date.
 - Other formats of the same work when known (e.g. "Also available as eBook").
 - Request button (or current status + who requested it).
+- eBooks link to their page on Hardcover: from the rating, or from a "Source" row in the Details card when nobody rated the book.
 
 - Genres and keywords (decided 2026-11-24, like Seerr's keywords): chips under the description. Audiobooks show their Audible genres (every level of each genre path); books their main Hardcover genres (up to 8) and moods (up to 4), most tagged first, without readers' opinion tags, content warnings or spoiler-flagged tags. A chip opens `/tags/$type/$id`: the genre's bestsellers on Audible, or the tag's most-read books on Hardcover, 40 per page with "Load more".
 

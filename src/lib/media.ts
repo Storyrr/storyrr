@@ -57,6 +57,8 @@ export type MediaDetails = MediaSummary & {
   /** Plain text (provider HTML is stripped). */
   description?: string;
   tags?: MediaTag[];
+  /** The title's own page on the provider's site (Hardcover). */
+  providerUrl?: string;
 };
 
 /** The titles of a genre or keyword, one page at a time. */

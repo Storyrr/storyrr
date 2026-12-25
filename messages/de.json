@@ -116,6 +116,7 @@
   "media_release_date": "Erschienen",
   "media_language": "Sprache",
   "media_publisher": "Verlag",
+  "media_source": "Quelle",
   "media_requested_by": "Angefordert von {name}",
   "media_not_found": "Dieser Eintrag wurde nicht gefunden.",
   "media_type_audiobook": "Hörbuch",
