@@ -54,7 +54,7 @@ function BrowseList({ type }: { type: SearchableType }) {
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-2xl font-semibold">{titles[type]()}</h1>
-      <div className="flex flex-wrap gap-6">
+      <div className="flex flex-wrap gap-6 *:w-auto">
         <SwitchField
           label={m.browse_hide_owned()}
           isSelected={hideOwned}
