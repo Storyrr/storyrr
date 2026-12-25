@@ -72,6 +72,14 @@ describe("listRequests", () => {
     expect(listRequests(db, { filter: "all" }).find((r) => r.id === shared)?.watchers).toBe(1);
   });
 
+  it("gives times as numbers, which TanStack Query can compare between two polls", () => {
+    request(upsertMedia(db, item("B000000001")), "alice");
+    const [row] = listRequests(db, { filter: "all" });
+    expect(row?.createdAt).toBeTypeOf("number");
+    expect(row?.updatedAt).toBeTypeOf("number");
+    expect(Math.abs(Date.now() - (row?.createdAt ?? 0))).toBeLessThan(60_000);
+  });
+
   it("filters by status group, pending first", () => {
     const a = upsertMedia(db, item("B000000001"));
     const b = upsertMedia(db, item("B000000002"));

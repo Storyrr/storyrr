@@ -334,7 +334,7 @@ export const getDiscoverRequests = createServerFn({ method: "GET" })
       userId: hasPermission(context.permissions, "view_requests") ? undefined : user.id,
       filter: "all",
     })
-      .toSorted((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+      .toSorted((a, b) => b.createdAt - a.createdAt)
       .slice(0, 20);
     const recentRequests = await withDownloads(recent);
     const added = db
@@ -344,7 +344,6 @@ export const getDiscoverRequests = createServerFn({ method: "GET" })
         title: media.title,
         authors: media.authors,
         coverUrl: media.coverUrl,
-        updatedAt: request.updatedAt,
       })
       .from(request)
       .innerJoin(media, eq(media.id, request.mediaId))

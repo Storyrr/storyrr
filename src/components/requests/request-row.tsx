@@ -2,7 +2,7 @@ import { useForm } from "@tanstack/react-form";
 import { Link, useRouteContext } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ChevronDownIcon } from "#/components/icons";
-import { useState } from "react";
+import { memo, useState } from "react";
 
 import { FormError } from "#/components/form/form-error";
 import { UserAvatar } from "#/components/layout/user-avatar";
@@ -45,8 +45,11 @@ type RequestListItem = Awaited<ReturnType<typeof getRequests>>[number];
 /** Statuses after which Chaptarr may hold the book (or a pending request for it). */
 const SENT_STATUSES: readonly RequestStatus[] = ["submitted", "available", "failed", "cancelled"];
 
-/** One request as a Seerr-like line: cover and title, details, then the actions allowed. */
-export function RequestRow({ request }: { request: RequestListItem }) {
+/**
+ * One request as a Seerr-like line: cover and title, details, then the actions allowed.
+ * Memoized: a poll that moves one download renders one line, not the whole list.
+ */
+export const RequestRow = memo(function RequestRow({ request }: { request: RequestListItem }) {
   const imageUrl = useImageUrl();
   const { user } = useRouteContext({ from: "/_authed" });
   const retryFn = useServerFn(retryRequest);
@@ -188,7 +191,7 @@ export function RequestRow({ request }: { request: RequestListItem }) {
       ) : null}
     </li>
   );
-}
+});
 
 function ApproveDialog({ request }: { request: RequestListItem }) {
   const [open, setOpen] = useState(false);

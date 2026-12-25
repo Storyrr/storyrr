@@ -112,8 +112,10 @@ export function listRequests(
       qualityProfileId: request.qualityProfileId,
       lastError: request.lastError,
       backendRef: request.backendRef,
-      createdAt: request.createdAt,
-      updatedAt: request.updatedAt,
+      // Milliseconds, not Dates: TanStack Query keeps an unchanged row's object only if it holds
+      // plain values, and rows that stay the same object aren't rendered again by each poll.
+      createdAt: sql`${request.createdAt}`.mapWith(Number),
+      updatedAt: sql`${request.updatedAt}`.mapWith(Number),
       requester: { id: user.id, name: user.name },
       media: {
         type: media.type,
